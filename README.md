@@ -5,7 +5,7 @@ A small browser game written in plain HTML, CSS and JavaScript — no build step
 ## How to play
 
 1. Start the page (see *Running it locally* below) and type a whole number in the box.
-2. Click **hads bezan** (make a guess).
+2. Click **hads bezan** (make a guess) or press **Enter**.
 3. The page tells you whether your guess is bigger or smaller than the secret number.
 4. Keep guessing until you hit it, then press **newgame** to reset and play again.
 
@@ -35,17 +35,21 @@ Then visit <http://127.0.0.1:8099/index.html>.
 ## How the game works
 
 - `script.js` draws `secretnumber` once with `Math.floor(Math.random() * 100) + 1`.
-- A click on **hads bezan** reads the input as a number, rejects anything outside 1–100, and compares it with the secret.
+- Clicking **hads bezan** or pressing **Enter** reads the input, rejects anything that isn't a whole number from 1 to 100, and compares it with the secret.
 - A correct guess prints `dorost hads zadi` and disables the guess button.
 - **newgame** draws a fresh number, clears the input, re-enables the button and shows `NewGame`.
 
-## Known issues
+## Recent fixes
 
-- **Enter doesn't submit.** The guess handler is attached only to the button's `click` event, so you must click after typing.
-- **Range label is misleading.** The page says "between 0 and 100", but the secret number is drawn from 1 to 100 and `0` is rejected.
-- **Decimals are accepted.** A value like `50.5` passes the 1–100 check and is compared as a number.
-- **`opt.html` doesn't run.** Its inline script has syntax errors (`case"1"` without a colon, and an empty `if()` condition).
-- **Copy and accessibility.** The heading reads "GEUSS" instead of "GUESS", the input has no associated `<label>`, and the result paragraph is not announced to screen readers.
+- **Enter submits a guess.** The button and the input's `Enter` key now share one guess handler.
+- **The stated range matches the game.** The page says 1 to 100, the same range the secret number is drawn from.
+- **Whole numbers only.** Values like `50.5`, `0`, empty input and non-numeric text are rejected with a clear message.
+- **`opt.html` runs again.** Its inline script now has a valid `switch` statement and a real `if` condition.
+- **Heading spelling.** "GUESS NUMBER" instead of "GEUSS NUMBER".
+
+## Still open
+
+- The input has no associated `<label>`, and the result text is not in an `aria-live` region, so screen readers do not announce it.
 
 ## Notes
 
