@@ -4,8 +4,8 @@ A small browser game written in plain HTML, CSS and JavaScript — no build step
 
 ## How to play
 
-1. Open `JS.HTML/index.html` in a browser.
-2. Type a whole number in the box and press **hads bezan** (make a guess).
+1. Start the page (see *Running it locally* below) and type a whole number in the box.
+2. Click **hads bezan** (make a guess).
 3. The page tells you whether your guess is bigger or smaller than the secret number.
 4. Keep guessing until you hit it, then press **newgame** to reset and play again.
 
