@@ -5,9 +5,9 @@ A small browser game written in plain HTML, CSS and JavaScript — no build step
 ## How to play
 
 1. Start the page (see *Running it locally* below) and type a whole number in the box.
-2. Click **hads bezan** (make a guess) or press **Enter**.
+2. Click **Guess** or press **Enter**.
 3. The page tells you whether your guess is bigger or smaller than the secret number.
-4. Keep guessing until you hit it, then press **newgame** to reset and play again.
+4. Keep guessing until you hit it, then press **New game** to reset and play again.
 
 The secret number is drawn from **1 to 100**.
 
@@ -35,9 +35,9 @@ Then visit <http://127.0.0.1:8099/index.html>.
 ## How the game works
 
 - `script.js` draws `secretnumber` once with `Math.floor(Math.random() * 100) + 1`.
-- Clicking **hads bezan** or pressing **Enter** reads the input, rejects anything that isn't a whole number from 1 to 100, and compares it with the secret.
-- A correct guess prints `dorost hads zadi` and disables the guess button.
-- **newgame** draws a fresh number, clears the input, re-enables the button and shows `NewGame`.
+- Clicking **Guess** or pressing **Enter** reads the input, rejects anything that isn't a whole number from 1 to 100, and compares it with the secret.
+- A correct guess prints `Correct! You guessed the number` and disables the guess button.
+- **New game** draws a fresh number, clears the input, re-enables the button and shows `New game started`.
 
 ## Recent fixes
 

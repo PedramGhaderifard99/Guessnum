@@ -10,15 +10,15 @@ function submitGuess(){
     }
     const userGuess = Number(GuessInput.value) ;
     if(!Number.isInteger(userGuess)|| userGuess< 1||userGuess>100){
-        resulttext.textContent = "choose a whole number between 1 & 100";
+        resulttext.textContent = "Choose a whole number between 1 and 100";
         return;
     }
     if(userGuess>secretnumber){
-        resulttext.textContent = "Bozorgatar az adad";
+        resulttext.textContent = "Too high, try a smaller number";
     }else if(userGuess<secretnumber){
-        resulttext.textContent = "kochektar az adad";
+        resulttext.textContent = "Too low, try a bigger number";
     } else{
-            resulttext.textContent = "dorost hads zadi" ;
+            resulttext.textContent = "Correct! You guessed the number" ;
             GuessBtn.disabled = true;
         }
 }
@@ -26,7 +26,7 @@ function submitGuess(){
 newgameBtn.addEventListener("click",function(){
     secretnumber = Math.floor(Math.random()*100)+1;
     GuessInput.value = "";
-    resulttext.textContent = "NewGame";
+    resulttext.textContent = "New game started";
     GuessBtn.disabled =false;
 });
 
