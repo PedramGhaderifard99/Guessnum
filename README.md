@@ -53,5 +53,4 @@ Then visit <http://127.0.0.1:8099/index.html>.
 
 ## Notes
 
-- `.freebuff/` holds local tooling metadata and is git-ignored; it is not part of the project.
 - There is no test suite or linter — `node --check JS.HTML/script.js` is enough to catch syntax errors.
